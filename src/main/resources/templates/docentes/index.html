@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Docentes - Spring MVC</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f5f5f5; }
+        h1 { color: #333; }
+        h3 { color: #555; margin-top: 1.5rem; }
+        a  { color: #0066cc; }
+        table { border-collapse: collapse; width: 100%; background: white;
+            box-shadow: 0 1px 4px rgba(0,0,0,.1); margin-top: 1rem; }
+        th { background: #2c3e50; color: white; padding: .6rem 1rem; text-align: left; }
+        td { padding: .6rem 1rem; border-bottom: 1px solid #ddd; }
+        tr:hover { background: #f0f4f8; }
+        .btn { padding: .3rem .7rem; border-radius: 4px; text-decoration: none; font-size: .85rem; }
+        .btn-edit { background: #f0ad4e; color: white; }
+        .btn-del  { background: #d9534f; color: white; }
+        .btn-add  { background: #5cb85c; color: white; padding: .5rem 1rem;
+            text-decoration: none; border-radius: 4px; font-size: .95rem; }
+    </style>
+</head>
+<body>
+
+<h1>CRUD de Docentes - Spring MVC</h1>
+<h2>PAGINA DE INICIO</h2>
+
+<a th:href="@{/docentes/agregar}" class="btn-add">AGREGAR DOCENTE</a>
+<a href="/" style="margin-left:1rem;">← Ver Usuarios</a>
+
+<h3>LISTA DE DOCENTES</h3>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>NOMBRE</th>
+        <th>APELLIDOS</th>
+        <th>EMAIL</th>
+        <th>TELÉFONO</th>
+        <th>ESCALAFÓN</th>
+        <th>IDIOMA</th>
+        <th>EXPERIENCIA</th>
+        <th>ÁREA</th>
+        <th>EDITAR</th>
+        <th>ELIMINAR</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="docente : ${docentes}">
+        <td th:text="${docente.id}"></td>
+        <td th:text="${docente.nombre}"></td>
+        <td th:text="${docente.apellidos}"></td>
+        <td th:text="${docente.email}"></td>
+        <td th:text="${docente.telefono}"></td>
+        <td th:text="${docente.escalafon}"></td>
+        <td th:text="${docente.idioma}"></td>
+        <td th:text="${docente.aniosExperiencia} + ' año(s)'"></td>
+        <td th:text="${docente.areaTrabajo}"></td>
+        <td>
+            <a th:href="@{/docentes/editar/{id}(id=${docente.id})}"
+               class="btn btn-edit">EDITAR</a>
+        </td>
+        <td>
+            <a th:href="@{/docentes/eliminar/{id}(id=${docente.id})}"
+               class="btn btn-del"
+               onclick="return confirm('¿Desea eliminar este docente?')">
+                ELIMINAR
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<p>John Carlos Arrieta Arrieta</p>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo Web MVC con SpringBoot</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f5f5f5; }
+        h1 { color: #333; }
+        h3 { color: #555; margin-top: 2rem; }
+        a { color: #0066cc; }
+        table { border-collapse: collapse; width: 100%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+        th { background: #333; color: white; padding: .6rem 1rem; text-align: left; }
+        td { padding: .6rem 1rem; border-bottom: 1px solid #ddd; }
+        tr:hover { background: #f0f0f0; }
+        .btn { padding: .3rem .7rem; border-radius: 4px; text-decoration: none; font-size: .85rem; }
+        .btn-edit { background: #f0ad4e; color: white; }
+        .btn-del  { background: #d9534f; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>Ejemplo Web MVC con SpringBoot</h1>
+<h2>PAGINA DE INICIO</h2>
+
+<a th:href="@{/agregar}" class="btn-add">AGREGAR USUARIO</a>
+<a href="/docentes/" style="margin-left:1rem; background:#2c3e50; color:white; padding:.5rem 1rem; border-radius:4px; text-decoration:none;">👨‍🏫 Ver Docentes</a>
+
+<h3>LISTA DE PERSONAS</h3>
+<table>
+    <thead>
+    <tr>
+        <th>CEDULA</th>
+        <th>CLAVE</th>
+        <th>NOMBRE</th>
+        <th>EMAIL</th>
+        <th>EDITAR</th>
+        <th>ELIMINAR</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="usuario : ${usuarios}">
+        <td th:text="${usuario.cedula}"></td>
+        <td th:text="${usuario.clave}"></td>
+        <td th:text="${usuario.nombre}"></td>
+        <td th:text="${usuario.email}"></td>
+        <td>
+            <a th:href="@{/editar/{c}(c=${usuario.cedula})}"
+               class="btn btn-edit">EDITAR</a>
+        </td>
+        <td>
+            <a th:href="@{/eliminar/{c}(c=${usuario.cedula})}"
+               class="btn btn-del"
+               onclick="return confirm('¿Desea eliminar este usuario?')">
+                ELIMINAR
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<p>John Carlos Arrieta Arrieta</p>
+
+</body>
+</html>
